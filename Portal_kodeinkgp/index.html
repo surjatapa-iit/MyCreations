@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Generate your personalised Fest 2026 digital pass — pick artists, food, games and a pass tier, and get a ticket with a unique ID." />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>Fest 2026 — Digital Pass &amp; Ticket Generator</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎟️</text></svg>" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+  <!-- ============ NAVBAR ============ -->
+  <header class="navbar">
+    <div class="nav-brand">FEST<span>2026</span></div>
+    <button class="nav-toggle" id="navToggle" aria-label="Toggle menu">&#9776;</button>
+    <nav class="nav-links" id="navLinks">
+      <button class="nav-link active" data-tab="home">Home</button>
+      <button class="nav-link" data-tab="generate">Generate Ticket</button>
+      <button class="nav-link" data-tab="passes">My Passes</button>
+    </nav>
+  </header>
+
+  <!-- ============ TAB PANELS ============ -->
+  <main class="container">
+
+    <section class="tab-panel active" id="tab-home">
+
+  <div class="hero">
+    <span class="hero-badge">🎪 KodeinKGP · IIT Kharagpur</span>
+    <h1 class="hero-title">Your <span>Fest 2026</span> pass,<br>generated in a minute.</h1>
+    <p class="hero-text">
+      Pick your artists, load up on food, add the games you want and choose a pass tier.
+      We price it live and hand you a personalised digital ticket with a unique ID —
+      no signup, no payment gateway, no queue.
+    </p>
+    <div class="hero-cta">
+      <button class="btn btn-primary btn-lg" data-action="go-generate">🎟️ Generate Ticket</button>
+      <button class="btn btn-ghost btn-lg" data-action="go-passes">View My Passes</button>
+    </div>
+    <p class="hero-meta" id="heroMeta"></p>
+  </div>
+
+  <div class="stats-strip" id="homeStats"></div>
+
+  <h2 class="section-title">How it works</h2>
+  <div class="how-grid">
+    <div class="how-card"><span class="how-num">1</span><h3>Your details</h3><p>Name, roll number and a photo link for your pass.</p></div>
+    <div class="how-card"><span class="how-num">2</span><h3>Build your fest</h3><p>Choose artists, food and activities you actually want.</p></div>
+    <div class="how-card"><span class="how-num">3</span><h3>Pick a tier</h3><p>Bronze, Silver or Gold — each with its own perks.</p></div>
+    <div class="how-card"><span class="how-num">4</span><h3>Get your ticket</h3><p>Review the live price, then generate and archive your pass.</p></div>
+  </div>
+
+  <h2 class="section-title">Pass tiers</h2>
+  <div class="pass-grid" id="homePasses"></div>
+
+</section>
+
+    <section class="tab-panel" id="tab-generate">
+
+      <div class="wizard" id="wizard">
+
+        <div class="wiz-head">
+          <div class="wiz-meta">
+            <span class="wiz-count" id="wizCount">Step 1 of 6</span>
+            <h2 class="wiz-title" id="wizTitle">Your Details</h2>
+          </div>
+          <div class="progress">
+            <div class="progress-fill" id="progressFill"></div>
+          </div>
+        </div>
+
+        <div class="wiz-body">
+
+          <!-- ===== STEP 1 : the only block that changed ===== -->
+          <div class="wizard-step active" data-step="1">
+            <div id="detailsForm">
+              <div class="details-grid">
+
+                <div class="fields">
+                  <div class="field">
+                    <label for="inName">Full Name</label>
+                    <input type="text" id="inName" placeholder="Rishov Halder" autocomplete="name">
+                    <small class="field-error" id="errName"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="inRoll">Institute Roll Number</label>
+                    <input type="text" id="inRoll" placeholder="21CS10045">
+                    <small class="field-error" id="errRoll"></small>
+                  </div>
+
+                  <div class="field">
+                    <label for="inPhoto">Photo URL</label>
+                    <input type="text" id="inPhoto" placeholder="https://picsum.photos/seed/me/300/300">
+                    <small class="field-error" id="errPhoto"></small>
+                    <small class="field-hint">Paste any public image link — no file upload needed.</small>
+                  </div>
+                </div>
+
+                <div class="avatar-wrap">
+                  <div class="avatar">
+                    <span id="avatarEmpty">📷<br>Preview</span>
+                    <img id="avatarImg" alt="Your photo preview" class="hidden">
+                  </div>
+                  <small class="field-hint" id="avatarStatus">Awaiting a link…</small>
+                </div>
+
+              </div>
+            </div>
+          </div>
+          <!-- ===== end step 1 ===== -->
+
+          <div class="wizard-step" data-step="2">
+            <p class="step-hint">Pick the artists you want to see — choose as many as you like.</p>
+            <p class="pick-count" id="artistCount"></p>
+            <div class="card-grid" id="artistGrid"></div>
+          </div>
+
+          <div class="wizard-step" data-step="3">
+            <p class="step-hint">Add food to your pass — use + and − to set quantities. This step is optional.</p>
+            <div class="pick-list" id="foodList"></div>
+            <div class="subtotal-bar">
+            <span>Food subtotal</span>
+            <strong id="foodSubtotal">₹0</strong>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="4">
+            <p class="step-hint">Add games and activities to your pass. This step is optional.</p>
+            <div class="pick-list" id="gameList"></div>
+            <div class="subtotal-bar">
+            <span>Games subtotal</span>
+            <strong id="gameSubtotal">₹0</strong>
+            </div>
+          </div>
+
+          <div class="wizard-step" data-step="5">
+            <p class="step-hint">Choose one pass — this step is required.</p>
+            <div class="pass-grid" id="passGrid"></div>
+          </div>
+
+          <div class="wizard-step" data-step="6">
+            <div id="reviewBox">Step 6 content — coming in Step 11</div>
+          </div>
+
+        </div>
+        <p class="step-error hidden" id="stepError"></p>
+        <div class="wiz-foot">
+          <button class="btn btn-ghost" id="btnBack">← Back</button>
+          <button class="btn btn-primary" id="btnNext">Next →</button>
+        </div>
+
+      </div>
+
+      <div id="ticketView" class="hidden"></div>
+
+    </section>
+
+    <section class="tab-panel" id="tab-passes">
+        <div class="page-head">
+            <h1>My Passes</h1>
+            <p class="step-hint">Every pass you generate is archived in this browser.</p>
+        </div>
+        <div id="passesList"></div>
+        <div id="passDetail" class="hidden"></div>
+    </section>
+
+  </main>
+    <footer class="site-foot">
+    <p><strong>FEST 2026</strong> · Digital Pass &amp; Ticket Generator</p>
+    <p>Built for the KodeinKGP Tech Team selection task · HTML, CSS &amp; vanilla JavaScript</p>
+  </footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
